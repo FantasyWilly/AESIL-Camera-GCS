@@ -1,0 +1,1 @@
+"""KTG camera protocol implementation."""
