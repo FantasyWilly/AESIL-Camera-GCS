@@ -188,6 +188,6 @@ class CameraStreamController:
         if self.latency_ms is None:
             reason = 'no matching timestamp' if self.receiver_name == 'GStreamer / SEI' else 'OpenCV cannot read SEI'
             return f'SEI latency: N/A ({reason})'
-        if self.latency_ms < 0:
-            return 'SEI latency: N/A (check clock synchronization)'
-        return f'SEI latency: {self.latency_ms:.1f} ms'
+        # Display magnitude as requested; keep the signed measurement intact.
+        # Unsynchronized clocks mean this is not a calibrated transit latency.
+        return f'SEI latency: {abs(self.latency_ms):.1f} ms'
